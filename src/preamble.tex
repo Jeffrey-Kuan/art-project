@@ -1,0 +1,26 @@
+%% Macros shared by every activity. Each activity loads this file with
+%% \input{../preamble.tex}, and the xourse file with \input{preamble.tex}.
+
+%% MathML intent for screen readers: \xmunits, \xmabs, \xmpoint and the
+%% other commands of TailorSwiftBot.sty. The file is latex/xmintent.sty.
+\usepackage{xmintent}
+
+%% The interactive pieces of Ximera: \answer, multipleChoice and \choice,
+%% selectAll, hint and the rest. Keep this line: without it those commands
+%% are undefined and come out as plain text. The file is
+%% latex/ximera-components.sty.
+\usepackage{ximera-components}
+
+%% Tables with the tabularray package. The settings rowhead, xmcolhead,
+%% caption and summary make their header cells known to screen readers, on
+%% the web page and in the tagged PDF.
+\usepackage{tabularray}
+
+%% \arXmaketitle is the article-style title block of TailorSwiftBot, which
+%% is loaded only when the tagged PDF is made. On the web page, where that
+%% package is not loaded, it is Ximera's own \maketitle. With this line an
+%% activity can write \arXmaketitle in place of \maketitle.
+\providecommand{\arXmaketitle}{\maketitle}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\dfn}{\textit}

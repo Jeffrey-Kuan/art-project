@@ -1,0 +1,30 @@
+\documentclass{ximera}
+\input{../preamble.tex}
+
+%% Colours of the graph paper.
+\definecolor{gridfine}{RGB}{204,229,247}   % light blue, the small squares
+\definecolor{gridbold}{RGB}{150,200,238}   % a little stronger, every fifth line
+
+\title{Art Project}
+
+\begin{document}
+\begin{abstract}
+A drawing made with TikZ.
+\end{abstract}
+\maketitle
+
+\begin{center}
+\begin{tikzpicture}
+  %% The paper: 16 cm wide, 12 cm tall.
+  \fill[white] (0,0) rectangle (16,12);
+  %% Graph paper: small squares of 2 mm, a stronger line every centimetre.
+  \draw[gridfine, line width=0.2pt, step=0.2] (0,0) grid (16,12);
+  \draw[gridbold, line width=0.5pt, step=1] (0,0) grid (16,12);
+
+  %% The drawing goes here, in centimetres: (0,0) is the bottom left
+  %% corner of the paper and (16,12) the top right.
+\end{tikzpicture}
+\end{center}
+\xmalt{A sheet of graph paper with a light blue grid.}
+
+\end{document}
