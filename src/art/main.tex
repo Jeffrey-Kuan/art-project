@@ -4,6 +4,9 @@
 %% Colours of the graph paper.
 \definecolor{gridfine}{RGB}{204,229,247}   % light blue, the small squares
 \definecolor{gridbold}{RGB}{150,200,238}   % a little stronger, every fifth line
+%% Colours of the drawing.
+\definecolor{arcblue}{RGB}{25,95,200}      % upper right arc and its vectors
+\definecolor{arcpink}{RGB}{236,95,165}     % lower left arc and its lines
 
 \title{Art Project}
 
@@ -14,17 +17,31 @@ A drawing made with TikZ.
 \maketitle
 
 \begin{center}
-\begin{tikzpicture}
-  %% The paper: 16 cm wide, 12 cm tall.
-  \fill[white] (0,0) rectangle (16,12);
-  %% Graph paper: small squares of 2 mm, a stronger line every centimetre.
-  \draw[gridfine, line width=0.2pt, step=0.2] (0,0) grid (16,12);
-  \draw[gridbold, line width=0.5pt, step=1] (0,0) grid (16,12);
+\begin{tikzpicture}[x=0.45cm, y=0.45cm]
+  %% One unit is one small square of the graph paper. The centre of the
+  %% circle is the origin, and the paper runs from -16 to 16 both ways.
+  \fill[white] (-16,-16) rectangle (16,16);
+  %% Graph paper: a square for each unit, a stronger line every 5 units.
+  \draw[gridfine, line width=0.2pt, step=1] (-16,-16) grid (16,16);
+  \draw[gridbold, line width=0.5pt, step=5] (-16,-16) grid (16,16);
 
-  %% The drawing goes here, in centimetres: (0,0) is the bottom left
-  %% corner of the paper and (16,12) the top right.
+  %% Upper right quarter of the circle of radius 13, in blue.
+  \draw[arcblue, line width=1.6pt] (13,0) arc[start angle=0, end angle=90, radius=13];
+  %% Tangent vectors every 15 degrees, 4 units long, pointing anticlockwise.
+  \foreach \t in {0,15,...,90} {
+    \draw[arcblue, line width=0.9pt, -stealth] (\t:13) -- ++(\t+90:4);
+    \fill[arcblue] (\t:13) circle[radius=0.18];
+  }
+
+  %% Lower left quarter of the same circle, in pink.
+  \draw[arcpink, line width=1.6pt] (-13,0) arc[start angle=180, end angle=270, radius=13];
+  %% Tangent lines every 15 degrees, reaching 4 units to each side.
+  \foreach \t in {180,195,...,270} {
+    \draw[arcpink, line width=0.9pt, shift={(\t:13)}] (\t+90:4) -- (\t-90:4);
+    \fill[arcpink] (\t:13) circle[radius=0.18];
+  }
 \end{tikzpicture}
 \end{center}
-\xmalt{A sheet of graph paper with a light blue grid.}
+\xmalt{Graph paper with a light blue grid. Two quarters of a circle of radius 13 units centred at the origin are drawn. The upper right quarter is blue, with seven tangent vectors, one every 15 degrees, each pointing anticlockwise. The lower left quarter is pink, with seven tangent line segments, one every 15 degrees.}
 
 \end{document}
