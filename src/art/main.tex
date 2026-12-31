@@ -35,13 +35,19 @@ A drawing made with TikZ.
 
   %% Lower left quarter of the same circle, in pink.
   \draw[arcpink, line width=1.6pt] (-13,0) arc[start angle=180, end angle=270, radius=13];
-  %% Tangent lines every 15 degrees, reaching 4 units to each side.
+  %% Tangent lines every 15 degrees. Each is a whole line: it runs to the
+  %% edges of the paper, where the clip cuts it off.
+  \begin{scope}
+    \clip (-16,-16) rectangle (16,16);
+    \foreach \t in {180,195,...,270} {
+      \draw[arcpink, line width=0.9pt, shift={(\t:13)}] (\t+90:50) -- (\t-90:50);
+    }
+  \end{scope}
   \foreach \t in {180,195,...,270} {
-    \draw[arcpink, line width=0.9pt, shift={(\t:13)}] (\t+90:4) -- (\t-90:4);
     \fill[arcpink] (\t:13) circle[radius=0.18];
   }
 \end{tikzpicture}
 \end{center}
-\xmalt{Graph paper with a light blue grid. Two quarters of a circle of radius 13 units centred at the origin are drawn. The upper right quarter is blue, with seven tangent vectors, one every 15 degrees, each pointing anticlockwise. The lower left quarter is pink, with seven tangent line segments, one every 15 degrees.}
+\xmalt{Graph paper with a light blue grid. Two quarters of a circle of radius 13 units centred at the origin are drawn. The upper right quarter is blue, with seven tangent vectors, one every 15 degrees, each pointing anticlockwise. The lower left quarter is pink, with seven tangent lines, one every 15 degrees, each running to the edges of the paper.}
 
 \end{document}
