@@ -18,7 +18,9 @@ A drawing made with TikZ.
 \maketitle
 
 \begin{center}
-\begin{tikzpicture}[x=0.45cm, y=0.45cm]
+%% rotate=45 turns the whole picture, paper included, 45 degrees
+%% anticlockwise, so the square sheet stands on a corner.
+\begin{tikzpicture}[x=0.45cm, y=0.45cm, rotate=45]
   %% One unit is one small square of the graph paper. The centre of the
   %% circle is the origin, and the paper runs from -16 to 16 both ways.
   \fill[white] (-16,-16) rectangle (16,16);
@@ -49,6 +51,6 @@ A drawing made with TikZ.
   }
 \end{tikzpicture}
 \end{center}
-\xmalt{Graph paper with a light blue grid. Two quarters of a circle of radius 13 units centred at the origin are drawn. The upper right quarter is blue, with seven tangent vectors, one every 15 degrees, each pointing anticlockwise. The lower left quarter is pink, with seven tangent lines, one every 15 degrees, each running to the edges of the paper.}
+\xmalt{A square sheet of graph paper with a light blue grid, turned 45 degrees so that it stands on a corner; the description that follows is of the sheet before turning. Two quarters of a circle of radius 13 units centred at the origin are drawn. The upper right quarter is blue, with seven tangent vectors, one every 15 degrees, each pointing anticlockwise. The lower left quarter is pink, with seven tangent lines, one every 15 degrees, each running to the edges of the paper.}
 
 \end{document}
